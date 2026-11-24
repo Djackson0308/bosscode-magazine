@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://magazine.bosscodemedia.com/sitemap.xml
