@@ -10,12 +10,15 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Independent Culture &amp; Artist Interviews | B.O.S.S. CODE Magazine</title>
-    <meta name="description" content="Browse the B.O.S.S. CODE Magazine library and read digital issues featuring independent artists, entrepreneurs and creative voices.">
+    <title>Digital Magazine Issues &amp; Artist Interviews | B.O.S.S. CODE Magazine</title>
+    <meta name="description" content="Read digital issues of B.O.S.S. CODE Magazine, including Issue 26, and explore related artist interviews, independent music and stories.">
     <link rel="canonical" href="https://magazine.bosscodemedia.com/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Independent Culture &amp; Artist Interviews | B.O.S.S. CODE Magazine">
-    <meta property="og:description" content="Browse digital issues featuring independent artists, entrepreneurs and creative voices.">
+    <meta property="og:title" content="Digital Magazine Issues &amp; Artist Interviews | B.O.S.S. CODE Magazine">
+    <meta property="og:description" content="Open Issue 26, browse the digital magazine library, and explore interviews, music and stories from B.O.S.S. CODE MEDIA.">
+    <meta property="og:image" content="https://magazine.bosscodemedia.com/boss-code-logo.png">
+    <meta property="og:image:alt" content="B.O.S.S. CODE MEDIA logo">
+    <meta name="twitter:card" content="summary">
     <meta property="og:url" content="https://magazine.bosscodemedia.com/">
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"CollectionPage","name":"B.O.S.S. CODE Magazine Library","url":"https://magazine.bosscodemedia.com/","publisher":{"@type":"Organization","name":"B.O.S.S. CODE MEDIA","url":"https://bosscodemedia.com/"}}
@@ -376,6 +379,28 @@
 
         }
 
+        .library-intro {
+            max-width: 64ch;
+            line-height: 1.55;
+        }
+
+        .featured-issue {
+            display: inline-block;
+            padding: 0.7rem 1rem;
+        }
+
+        .related-reading {
+            margin-top: 2.5rem;
+            border-top: 1px solid #444;
+            padding-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .related-reading a {
+            color: inherit;
+            text-underline-offset: 0.2em;
+        }
+
     </style>
 
 </head>
@@ -387,7 +412,7 @@
     <div class="header">
 
         <h1>
-            BOSS CODE MAGAZINE
+            B.O.S.S. CODE Magazine Library
         </h1>
 
         <p>
@@ -401,12 +426,10 @@
     <main class="library">
 
 
-        <h2 class="section-title">
-            DIGITAL MAGAZINE ISSUES
-        </h2>
-        <p>Explore interviews and stories from independent culture. For more coverage,
-            <a style="color: inherit" href="https://bosscodemedia.com/magazine">visit B.O.S.S. CODE Magazine on B.O.S.S. CODE MEDIA</a>.
-        </p>
+        <p class="library-intro">Read digital issues of B.O.S.S. CODE Magazine and discover more from the artists and creative communities we cover.</p>
+        <p><a class="read-button featured-issue" href="reader.html?pdf=CORMEGA%2026.pdf">Read Issue 26</a></p>
+
+        <h2 class="section-title">Browse digital issues</h2>
 
 
         <div
@@ -429,6 +452,15 @@
         ></div>
 
 
+        <section class="related-reading" aria-labelledby="related-reading">
+            <h2 id="related-reading">Explore more from B.O.S.S. CODE</h2>
+            <ul>
+                <li><a href="https://bosscodemedia.com/magazine">Visit B.O.S.S. CODE Magazine</a> for more magazine coverage.</li>
+                <li><a href="https://bosscodemedia.com/tv">Watch interviews on B.O.S.S. CODE TV</a>.</li>
+                <li><a href="https://bosscodemedia.com/artists">Discover music from independent artists</a>.</li>
+                <li><a href="https://bosscodemedia.com/blogs">Read more B.O.S.S. CODE stories</a>.</li>
+            </ul>
+        </section>
     </main>
 
 
@@ -866,11 +898,11 @@
                                     <div class="issue-info">
 
 
-                                        <h2 class="issue-title">
+                                        <h3 class="issue-title">
 
                                             ${esc(title)}
 
-                                        </h2>
+                                        </h3>
 
 
                                         <p class="issue-subtitle">
@@ -894,6 +926,7 @@
                                         <a
                                             href="${esc(issueUrl)}"
                                             class="read-button"
+                                            aria-label="Read ${esc([title, issueLabel].filter(Boolean).join(' — '))}"
                                         >
                                             READ ISSUE
                                         </a>
