@@ -8,7 +8,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>BOSS CODE Magazine</title>
+    <title>B.O.S.S. CODE Magazine Reader</title>
 
     <style>
 
@@ -692,6 +692,7 @@
             <a
                 href="index.html"
                 class="top-link magazines-button"
+                aria-label="Back to the B.O.S.S. CODE Magazine library"
             >
                 MAGAZINES
             </a>
@@ -716,6 +717,7 @@
             <button
                 id="prev"
                 title="Previous Page"
+                aria-label="Previous page"
             >
                 ◀
             </button>
@@ -729,6 +731,7 @@
             <button
                 id="next"
                 title="Next Page"
+                aria-label="Next page"
             >
                 ▶
             </button>
@@ -850,6 +853,10 @@
         const pdfFile =
             params.get("pdf") ||
             "CORMEGA 26.pdf";
+
+        if (pdfFile === "CORMEGA 26.pdf") {
+            document.title = "Issue 26 | B.O.S.S. CODE Magazine Reader";
+        }
 
 
         pdfjsLib.GlobalWorkerOptions.workerSrc =
