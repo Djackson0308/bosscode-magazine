@@ -253,12 +253,8 @@ function go(index) {
   }
 }
 
-let lastStep=-Infinity;
 function step(direction) {
   if(!open || (direction>0 ? get('next') : get('prev')).disabled) return;
-  const now=performance.now();
-  if(now-lastStep<240 || (immersive && (turn || flip?.getState()!=='read'))) return;
-  lastStep=now;
   stopSweep();
   if (immersive && !effectiveMotion()) {go(direction>0?lastVisible()+1:current-1);return;}
   if (open && immersive) {
@@ -371,7 +367,6 @@ get('full').onclick = async () => {
   }
 };
 document.addEventListener('keydown', (event) => {
-  if(event.defaultPrevented||event.repeat||event.target.closest?.('.lmPlayer'))return;
   if(open && event.key==='Escape' && !get('drawer').hidden){toggleDrawer(false);get('browse').focus();return;}
   if(event.key==='Escape' && document.body.classList.contains('windowFit')){setWindowFit(false);return;}
   if (!open && event.key==='Escape') selectStory(-1);
