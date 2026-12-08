@@ -11,7 +11,7 @@ function configure(number,file,metadata={}){
  const m=metadata||{};
  const color=(x,d)=>/^#[a-f0-9]{6}$/i.test(x)?x:d;
  const stories=(Array.isArray(m.stories)?m.stories:[]).filter(x=>x?.title&&Number.isInteger(x.page)&&x.page>0).slice(0,3);
- return {autoFeatures:!Array.isArray(m.stories),number:String(number),file,paper:color(m.paper,'#f4efe4'),ink:color(m.ink,'#121212'),accent:color(m.accent,'#ed3527'),spread:34,tilt:-5,depth:1,duration:[420,545,700].includes(m.duration)?m.duration:545,motion:m.motion!==false,stories,sections:Array.isArray(m.sections)?m.sections.filter(s=>Array.isArray(s)&&typeof s[2]==='string'&&color(s[3],null)):[]};
+ return {regions:m.regions||[],autoFeatures:!Array.isArray(m.stories),number:String(number),file,paper:color(m.paper,'#f4efe4'),ink:color(m.ink,'#121212'),accent:color(m.accent,'#ed3527'),spread:34,tilt:-5,depth:1,duration:[420,545,700].includes(m.duration)?m.duration:545,motion:m.motion!==false,stories,sections:Array.isArray(m.sections)?m.sections.filter(s=>Array.isArray(s)&&typeof s[2]==='string'&&color(s[3],null)):[]};
 }
 async function resolveIssue(){
  if(query.has('preview')&&parent!==window){
@@ -26,7 +26,7 @@ async function resolveIssue(){
  }
  const file=query.get('pdf'); const alias=/^\/magazine-reader\/issues\/current-issue-([1-9]\d{0,5})\.pdf$/.exec(file||''); const number=query.get('issue')||alias?.[1];
  const originals=['/magazine-reader/issues/cormega-26-web.pdf','/magazine-reader/issues/cormega-26.pdf',legacyIssue.legacyFile,'issue.pdf','https://magazine.bosscodemedia.com/CORMEGA%2026.pdf','https://bosscodemedia.com/magazine-reader/issues/cormega-26-web.pdf','https://pub-69ad8f1a82a844a8bfaf18afa69ed6fe.r2.dev/magazines/pdfs/1788731583950-CORMEGA-26.pdf','https://pub-69ad8f1a82a844a8bfaf18afa69ed6fe.r2.dev/magazines/pdfs/1788735106579-CORMEGA-26.pdf'];
- if(!number&&(!file||originals.includes(file))||number==='26')return {...legacyIssue,file:"https://magazine.bosscodemedia.com/CORMEGA%2026.pdf"};
+ if(!number&&(!file||originals.includes(file))||number==='26')return {...legacyIssue,regions:await fetch(libraryHost+'/magazines/interactions/26',{cache:'no-store'}).then(r=>r.json()).then(x=>x.data||[]).catch(()=>[]),file:"https://magazine.bosscodemedia.com/CORMEGA%2026.pdf"};
  if(file&&!number)throw Error('Unrecognized magazine location.');
  if(!/^[1-9]\d{0,5}$/.test(number))throw Error('Invalid issue number.');
  const response=await fetch(libraryHost+'/magazines',{cache:'no-store'});
@@ -37,7 +37,7 @@ async function resolveIssue(){
 (async()=>{
  issue=await resolveIssue();
  document.body.classList.toggle('still',issue.motion===false);
- for(const file of ['motion.js','leaf.js','reader.js','studio.js']){
+ for(const file of ['motion.js','leaf.js','reader.js','studio.js','play.js']){
   await new Promise((ok,fail)=>{const script=document.createElement('script');script.onload=ok;script.onerror=fail;script.src=file;document.body.append(script)});
  }
 })().catch(()=>{document.querySelector('#status').textContent='This issue could not open. Return to the library or retry.';});
