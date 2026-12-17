@@ -16,8 +16,6 @@ let generation = 0;
 let activeRender;
 let queue = Promise.resolve();
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
-
 async function draw(index, canvas, width, tracked=true) {
   const page = await documentPdf.getPage(index + 1);
   const original = page.getViewport({scale: 1});
@@ -429,7 +427,7 @@ async function init() {
     if(ok){cover.dataset.preview='ready';prepareOpening();}
     return ok;
   });
-  documentPdf = await pdfjsLib.getDocument({url:issue.file, isEvalSupported:false, disableAutoFetch:true, disableStream:true, rangeChunkSize:524288}).promise;
+  documentPdf = await issueDocument;
   if(issue.autoFeatures){
     const n=documentPdf.numPages;
     issue.stories=[...new Set([2,Math.round(.38*n),Math.round(.7*n)])].filter(p=>p>1&&p<=n).sort((a,b)=>a-b).map(page=>({page,title:'Page '+page}));

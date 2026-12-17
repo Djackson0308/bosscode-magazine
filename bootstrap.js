@@ -1,5 +1,6 @@
 'use strict';
-let issue;
+let issue, issueDocument;
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
 const query=new URLSearchParams(location.search);
 const libraryHost="https://boss-code-magazine-api.dezthareason4ever.workers.dev";
 function legacyPath(path){
@@ -34,13 +35,39 @@ async function resolveIssue(){
  if(!row?.pdf_file)throw Error('This issue is unavailable.');
  return {...configure(number,alias&&location.origin==="https://bosscodemedia.com"?file:legacyPath(row.pdf_file),row.creative),loadingCover:libraryHost+"/magazines/file/"+number+".jpg"};
 }
-(async()=>{
- issue=await resolveIssue();
- document.body.classList.toggle('still',issue.motion===false);
- for(const file of ['motion.js','leaf.js','reader.js','studio.js','play.js']){
-  await new Promise((ok,fail)=>{const script=document.createElement('script');script.onload=ok;script.onerror=fail;script.src=file;document.body.append(script)});
+(async () => {
+ const worker = new pdfjsLib.PDFWorker();
+ worker.promise.catch(() => {});
+ try {
+  issue = await resolveIssue();
+  // Load the PDF while the remaining reader scripts initialize.
+  issueDocument = pdfjsLib.getDocument({
+   url: issue.file,
+   worker,
+   isEvalSupported: false,
+   disableAutoFetch: true,
+   disableStream: true,
+   rangeChunkSize: 524288,
+  }).promise;
+  // The reader displays load failures once its UI is initialized.
+  issueDocument.catch(() => {});
+  document.body.classList.toggle('still', issue.motion === false);
+  for (const file of ['motion.js', 'leaf.js', 'reader.js?v=2', 'studio.js', 'play.js?v=2']) {
+   await new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.onload = resolve;
+    script.onerror = reject;
+    script.src = file;
+    document.body.append(script);
+   });
+  }
+ } catch (error) {
+  worker.destroy();
+  throw error;
  }
-})().catch(()=>{document.querySelector('#status').textContent='This issue could not open. Return to the library or retry.';});
+})().catch(() => {
+ document.querySelector('#status').textContent = 'This issue could not open. Return to the library or retry.';
+});
 
 if(parent!==window&&!query.has('preview')){
  const status=document.getElementById('status');
