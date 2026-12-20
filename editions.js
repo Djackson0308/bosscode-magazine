@@ -33,6 +33,9 @@ style.textContent=`
 #editions04 .ed-primary{background:linear-gradient(#ffdd83,#ffbd38);padding:17px 23px;border-radius:4px;color:#160f0a}
 #editions04 .ed-shelf{max-width:1320px;margin:auto;padding:50px 6%;scroll-margin-top:86px}
 #editions04 h2{font:normal clamp(32px,4vw,56px)/1.2 Anton,Impact,sans-serif;margin:7px 0 24px}
+#editions04 .ed-origin{max-width:74ch;margin:-6px 0 30px;padding-left:18px;border-left:3px solid #ce3826}
+#editions04 .ed-origin p{font-size:clamp(15px,1.4vw,18px);color:#f4e7dd;margin-bottom:10px;line-height:1.55;text-wrap:pretty}
+#editions04 .ed-origin strong{color:var(--gold);font-size:15px}
 #editions04 .ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 #editions04 .ed-card{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:6%;padding:20px;background:linear-gradient(120deg,#301711,#130e0c);border:1px solid #64412b;border-radius:5px}
 #editions04 .ed-card:hover{border-color:var(--gold)}
@@ -60,7 +63,7 @@ function mount(rows){
  const current=items[0]
  document.head.append(style)
  const e=document.createElement('div');e.id='editions04'
- e.innerHTML='<section class="ed-lead"><div><div class="ed-label"></div><h1></h1><p></p><div class="ed-links"><a class="ed-primary"></a><a href="#magazine-library">ALL ISSUES ↓</a></div></div><a class="ed-cover"><img alt=""></a></section><section id="magazine-library" class="ed-shelf"><div class="ed-label">THE COVER ARCHIVE</div><h2>FROM THE PAGES OF B.O.S.S. CODE</h2><div class="ed-grid"></div></section><section class="ed-reader" id="magazine-reader" hidden></section>'
+ e.innerHTML='<section class="ed-lead"><div><div class="ed-label"></div><h1></h1><p></p><div class="ed-links"><a class="ed-primary"></a><a href="#magazine-library">ALL ISSUES ↓</a></div></div><a class="ed-cover"><img alt=""></a></section><section id="magazine-library" class="ed-shelf"><div class="ed-label">THE COVER ARCHIVE</div><h2>A NEW CHAPTER. A DEEPER LEGACY.</h2><div class="ed-origin"><p>B.O.S.S. CODE Magazine began in 2013. When we relaunched, we kept the original issue numbers to honor the artists, entrepreneurs and voices who helped build these pages.</p><p>Only some of our back issues are available here, so you’ll see gaps in the numbering.</p><strong>Greatness Is A Decision.</strong></div><div class="ed-grid"></div></section><section class="ed-reader" id="magazine-reader" hidden></section>'
  const reader=q('.ed-reader',e)
  function open(item){
  reader.hidden=false
